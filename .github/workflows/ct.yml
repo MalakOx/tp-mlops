@@ -50,10 +50,11 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Nom du propriétaire en minuscules (ghcr.io refuse les majuscules)
+        run: echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
       - uses: docker/build-push-action@v6
         with:
           context: .
           file: api/Dockerfile
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/api-modele-ml:${{ github.sha }}
-      # Déploiement canary : voir la partie DevOps (Kubernetes, kubectl set image)
+          tags: ghcr.io/${{ env.OWNER }}/api-modele-ml:${{ github.sha }}      # Déploiement canary : voir la partie DevOps (Kubernetes, kubectl set image)
